@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Gestión Documental de Predios</title>
+<style>
+:root{--green:#174b3b;--green2:#23664f;--mint:#eaf3ee;--ink:#1d2b26;--muted:#687871;--line:#e1e9e4;--bg:#f5f8f6;--white:#fff;--gold:#b88935;--shadow:0 8px 28px rgba(25,60,43,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+.topbar{background:linear-gradient(120deg,#123d31,#23664f);color:#fff;padding:26px clamp(18px,4vw,52px)}
+.brand{display:flex;align-items:center;gap:13px}.brand-icon{width:48px;height:48px;border-radius:14px;background:#ffffff1c;display:grid;place-items:center;font-size:25px}.company-logo{width:82px;height:54px;object-fit:contain;border-radius:7px;background:#fff;padding:3px}
+.brand small{display:block;color:#d5e7dd;letter-spacing:.12em;font-size:10px;font-weight:700}.brand strong{font-size:18px;letter-spacing:.02em}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-top:28px}.hero h1{font-size:clamp(25px,4vw,36px);margin:0 0 8px}.hero p{margin:0;color:#d8e8df}.hero-tag{border:1px solid #ffffff55;border-radius:999px;padding:9px 13px;font-size:12px;color:#eff8f2;white-space:nowrap}
+.container{max-width:1400px;margin:auto;padding:25px clamp(14px,3vw,38px) 50px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:-2px}.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}.stat span{font-size:12px;color:var(--muted)}.stat b{display:block;font-size:27px;color:var(--green);margin-top:7px}
+.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:25px 0 16px}.search{flex:1;min-width:240px;position:relative}.search input{width:100%;padding:14px 16px 14px 44px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;outline:none}.search input:focus,select:focus{border-color:var(--green2);box-shadow:0 0 0 3px #23664f18}.search:before{content:"⌕";position:absolute;left:16px;top:8px;font-size:25px;color:var(--muted)}
+select{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:14px;min-width:190px}
+.btn{border:0;border-radius:11px;padding:13px 16px;background:var(--green);color:white;font-weight:650;text-decoration:none;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:8px}.btn:hover{background:var(--green2)}.btn.secondary{background:#edf4ef;color:var(--green)}.btn.small{padding:9px 12px;font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 12px}.section-head h2{font-size:18px;margin:0}.result-count{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}.property{background:#fff;border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);transition:.18s}.property:hover{transform:translateY(-2px);border-color:#b8d0c1}.property-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.municipality{font-size:11px;color:var(--green2);font-weight:750;text-transform:uppercase;letter-spacing:.08em}.property h3{font-size:17px;margin:8px 0 13px;line-height:1.35}.pill{font-size:10px;border-radius:999px;padding:6px 9px;background:var(--mint);color:var(--green);font-weight:700;white-space:nowrap}.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:15px}.meta div{background:#f7faf8;border-radius:9px;padding:9px}.meta label{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}.meta b{font-size:12px;overflow-wrap:anywhere}.card-actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{padding:40px 20px;text-align:center;background:#fff;border:1px dashed #cbd9d0;border-radius:16px;color:var(--muted);grid-column:1/-1}
+.footer-institucional{background:#383d3b;color:#fff;padding:38px clamp(18px,5vw,64px) 20px;margin-top:48px;border-top:5px solid #d6ad19}
+.footer-contenido{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.footer-col h3{display:flex;align-items:center;gap:10px;color:#e6bd20;font-size:16px;margin:0 0 13px}
+.footer-icon{width:22px;height:22px;flex:0 0 22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.footer-col p{font-size:13px;line-height:1.7;margin:5px 0;color:#f1f3f2;overflow-wrap:anywhere}
+.footer-contact{display:flex;align-items:flex-start;gap:9px}.footer-contact .footer-icon{width:17px;height:17px;flex-basis:17px;margin-top:3px;color:#e6bd20}
+.footer-institucional a{color:#fff;text-decoration:none}.footer-institucional a:hover{color:#e6bd20;text-decoration:underline}
+.footer-final{max-width:1400px;margin:26px auto 0;padding-top:16px;border-top:1px solid #ffffff40;text-align:center;color:#e7eae8;font-size:11px}
+@media(max-width:700px){.footer-contenido{grid-template-columns:1fr;gap:22px}.company-logo{width:68px;height:48px}}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10271dcc;z-index:10;padding:20px;overflow:auto}.modal-backdrop.show{display:grid;place-items:center}.modal{background:#fff;border-radius:18px;width:min(680px,100%);padding:24px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:start}.modal h2{margin:0 0 5px;font-size:23px}.close{border:0;background:#edf3ef;border-radius:9px;padding:8px 11px;cursor:pointer;font-size:18px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.detail{border:1px solid var(--line);border-radius:11px;padding:12px}.detail small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}.detail b{font-size:13px;overflow-wrap:anywhere}.doc-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:11px;padding:13px;margin-top:9px}.doc-title{font-size:13px;font-weight:700}.doc-note{font-size:11px;color:var(--muted);margin-top:4px}.warning{background:#fff8e9;border:1px solid #f0dfb9;border-radius:11px;padding:12px;color:#76551d;font-size:12px;line-height:1.5;margin-top:16px}
+@media(max-width:650px){.hero{display:block}.hero-tag{display:inline-block;margin-top:15px}.stats{grid-template-columns:1fr}.toolbar>*{width:100%}.detail-grid{grid-template-columns:1fr}.doc-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="logo.png" alt="GH AVOCADOS S.A.S." class="company-logo"><div><small>GESTIÓN DOCUMENTAL</small><strong>PORTAL DE PREDIOS</strong></div></div>
+  <div class="hero"><div><h1>Consulta de inmuebles</h1><p>Información organizada para consultar los predios y su documentación.</p></div><div class="hero-tag">◈ Consulta documental</div></div>
+</header>
+<main class="container">
+  <section class="stats">
+    <div class="stat"><span>Consulta de Predios en este archivo</span><b id="totalPredios">0</b></div>
+    <div class="stat"><span>Municipios incluidos</span><b id="totalMunicipios">0</b></div>
+    <div class="stat"><span>Resultados de búsqueda</span><b id="totalResultados">0</b></div>
+  </section>
+  <div class="toolbar">
+    <div class="search"><input id="search" type="search" placeholder="Buscar por predio, municipio, matrícula, escritura o ficha catastral..." aria-label="Buscar predios"></div>
+    <select id="municipio"><option value="">Seleccionar municipio</option></select>
+    <a class="btn" href="https://olmecaguatemala-my.sharepoint.com/:f:/r/personal/aehernandezg_grupohame_com/Documents/Archivo%20de%20Angie%20Emilse%20Hernandez%20Gil%20-%20PROVEEDORES/COMPRA%20DE%20INMUEBLES?d=w23c1241c84ce43d2a96a1f8e0ba6953e&csf=1&web=1&e=Iacjfr" target="_blank" rel="noopener">▣ Abrir carpeta documental</a>
+  </div>
+  <div class="section-head"><h2>Consulta de Predios</h2><span class="result-count" id="resultText"></span></div>
+  <section class="grid" id="cards" aria-live="polite"></section>
+</main>
+<footer class="footer-institucional">
+  <div class="footer-contenido">
+    <section class="footer-col">
+      <h3><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M10 21v-4h4v4"/></svg>Nuestra empresa</h3>
+      <p><strong>GH AVOCADOS S.A.S.</strong></p>
+      <p>Producción y comercialización de aguacate Hass en Colombia.</p>
+    </section>
+    <section class="footer-col">
+      <h3><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21zM4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 11h8"/></svg>Gestión documental</h3>
+      <p>Portal de consulta y organización de la información documental de predios.</p>
+      <p>Acceso centralizado a certificados, escrituras, fichas catastrales y documentos relacionados.</p>
+    </section>
+    <section class="footer-col">
+      <h3><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg>Datos de contacto</h3>
+      <p class="footer-contact"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 7l8 6 8-6"/></svg><a href="mailto:aehernandezg@grupohame.com">aehernandezg@grupohame.com</a></p>
+      <p class="footer-contact"><svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h3l2 5-2 2a15 15 0 0 0 4 4l2-2 5 2v3a2 2 0 0 1-2 2C10 19 5 14 5 5a2 2 0 0 1 2-2z"/></svg><a href="tel:3105627201">310 562 7201</a></p>
+
+<p class="footer-contact">
+  <svg class="footer-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/>
+    <circle cx="12" cy="10" r="2.5"/>
+  </svg>
+  Dirección: CL 9 A SUR 29 #95 AP 403
+</p>
+
+    </section>
+  </div>
+  <div class="footer-final">© GH AVOCADOS S.A.S. · Todos los derechos reservados</div>
+</footer>
+
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><div><div class="municipality" id="modalMunicipio"></div><h2 id="modalTitle"></h2><div class="result-count">Ficha de información del predio</div></div><button class="close" id="closeModal" aria-label="Cerrar">✕</button></div>
+    <div class="detail-grid" id="details"></div>
+    <h3 style="font-size:15px;margin:22px 0 8px">Documentación asociada</h3>
+    <div class="doc-row"><div><div class="doc-title">▤ Certificado de tradición y libertad</div><div class="doc-note" id="certStatus">Enlace individual pendiente de configurar</div></div><a class="btn small" id="certLink" target="_blank" rel="noopener" hidden>Consultar</a></div>
+    <div class="doc-row"><div><div class="doc-title">▤ Escritura pública</div><div class="doc-note" id="escrituraStatus">Enlace individual pendiente de configurar</div></div><a class="btn small" id="escrituraLink" target="_blank" rel="noopener" hidden>Consultar</a></div>
+    <div class="doc-row"><div><div class="doc-title">▣ Otros documentos</div><div class="doc-note" id="otrosStatus">Enlace individual pendiente de configurar</div></div><a class="btn small" id="otrosLink" target="_blank" rel="noopener" hidden>Consultar</a></div>
+    <div class="warning">Los enlaces individuales a certificados y escrituras deben agregarse en los datos de cada predio. El botón general abre la carpeta de SharePoint que ya estaba incluida en tu página anterior.</div>
+  </div>
+</div>
+<script>
+const PREDIOS = [{"municipio": "Cajamarca", "nombre": "CORINTO Y EL CHUSCAL", "escritura": "390", "matricula": "354-1230", "ficha": "731240001000000160018000000000", "certificado": "354-1230.pdf", "escrituraUrl": "ESCRITURA N° 390.pdf", "otros": "CORINTO.pdf"},
+
+ {"municipio": "Cajamarca", "nombre": "EL PLAN", "escritura": "390", "matricula": "354-450", "ficha": "731240001000000150021000000000", "certificado": "354-450.pdf", "escrituraUrl": "ESCRITURA N° 390.pdf", "otros": "EL PLAN.pdf"},
+
+ {"municipio": "Cajamarca", "nombre": "PAISPAMBA", "escritura": "390", "matricula": "354-451", "ficha": "731240001000000140001000000000", "certificado": "354-451.pdf", "escrituraUrl": "ESCRITURA N° 390.pdf", "otros": "PAISPAMBA.pdf"},
+
+ {"municipio": "Cajamarca", "nombre": "LA COCA", "escritura": "651", "matricula": "354-3496", "ficha": "731240001000000140009000000000", "certificado": "354-3496.pdf", "escrituraUrl": "ESCRITURA N°651.pdf", "otros": "LA COCA.pdf"},
+
+ {"municipio": "Cajamarca", "nombre": "LA COCA- VEREDA LA LEONA", "escritura": "434", "matricula": "354-3496", "ficha": "731240001000000140009000000000", "certificado": "354-3496.pdf", "escrituraUrl": "ESCRITURA N° 434.pdf", "otros": "LA LEONA.pdf"}, 
+
+{"municipio": "Cajamarca", "nombre": "EL MIRADOR", "escritura": "652", "matricula": "354-4914", "ficha": "731240001000000140130000000000", "certificado": "354-4914.pdf", "escrituraUrl": "ESCRITURA N°652.pdf", "otros": "EL MIRADOR.pdf"}, 
+
+{"municipio": "Ansermanuevo","nombre": "LAS BRISAS", "escritura": "370","matricula": "375-39897","ficha": "760410000000000040396000000000","certificado": "375-39897.pdf","escrituraUrl": "ESCRITURA N°370.pdf","otros": "IMPUESTO.pdf"
+}
+, {"municipio": "Ansermanuevo", "nombre": "FINCA PATIO BONITO", "escritura": "379", "matricula": "375-71208", "ficha": "760410000000000040429000000000", "certificado": "375-71208.pdf", "escrituraUrl": "ESCRITURA N°379.pdf", "otros": "PATIO BONITO.pdf"}, 
+
+{"municipio": "Ansermanuevo", "nombre": "SAN JORGE", "escritura": "436", "matricula": "375-3352", "ficha": "760410000000000040395000000000", "certificado": "375-3352.pdf", "escrituraUrl": "ESCRITURA N°436.pdf", "otros": "SAN JORGE.pdf"}, 
+
+{"municipio": "Ansermanuevo", "nombre": "LA FLORIDA", "escritura": "518", "matricula": "375-26615", "ficha": "760410000000000040352000000000", "certificado": "375-26615.pdf", "escrituraUrl": "ESCRITURA N°518.pdf", "otros": "LA FLORIDA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "El Porvenir", "escritura": "227", "matricula": "382-25273", "ficha": "761220004000000010044000000000", "certificado": "382-25273.pdf", "escrituraUrl": "ESCRITURA N°227.pdf", "otros": "CAICEDONIA.pdf"},
+
+ {"municipio": "Caicedonia", "nombre": "La Provenza", "escritura": "227", "matricula": "382-25274", "ficha": "761220004000000080030000000000", "certificado": "382-25274.pdf", "escrituraUrl": "ESCRITURA N°227.pdf", "otros": "CAICEDONIA.pdf"},
+
+ {"municipio": "Caicedonia", "nombre": "Finca El Porvenir - Sector Samaria", "escritura": "227", "matricula": "382-5706", "ficha": "761220004000000010045000000000", "certificado": "382-5706.pdf", "escrituraUrl": "ESCRITURA N°227.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "El Esfuerzo", "escritura": "227", "matricula": "382-927", "ficha": "761220004000000010044000000000", "certificado": "382-927.pdf", "escrituraUrl": "ESCRITURA N°227.pdf", "otros": "CAICEDONIA.pdf"},
+
+ {"municipio": "Caicedonia", "nombre": "La Lutecia", "escritura": "231", "matricula": "382-11917", "ficha": "761220004000000060018000000000", "certificado": "382-11917.pdf", "escrituraUrl": "ESCRITURA N°231.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "Hoyo Frío", "escritura": "593", "matricula": "382-2883", "ficha": "0004000000060012000000000", "certificado": "382-2883.pdf", "escrituraUrl": "ESCRITURA N°593.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "El Chaquiro", "escritura": "596", "matricula": "382-10476", "ficha": "761220004000000060020000000000", "certificado": "382-10476.pdf", "escrituraUrl": "ESCRITURA N°596.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Gaviota", "escritura": "597", "matricula": "382-8253", "ficha": "761220004000000070027000000000", "certificado": "382-8253.pdf", "escrituraUrl": "ESCRITURA N°597.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Isla", "escritura": "598", "matricula": "382-16342", "ficha": "761220004000000060006000000000", "certificado": "382-16342.pdf", "escrituraUrl": "ESCRITURA N°598.pdf", "otros": "CAICEDONIA.´pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Mina", "escritura": "614", "matricula": "382-640", "ficha": "761220004000000010050000000000", "certificado": "382-640.pdf", "escrituraUrl": "ESCRITURA N° 614.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Morelia", "escritura": "960", "matricula": "382-3024", "ficha": "761220004000000060019000000000", "certificado": "382-3024.pdf", "escrituraUrl": "ESCRITURA N° 960.pdf", "otros": "CAICEDONIA.pdf"},
+
+ {"municipio": "Caicedonia", "nombre": "El Cedral", "escritura": "1067", "matricula": "382-18806", "ficha": "00-00-04-0216-000", "certificado": "382-18806.pdf", "escrituraUrl": "ESCRITURA N°1067.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Betulia", "escritura": "1067", "matricula": "382-18807", "ficha": "000400060016000", "certificado": "382-18807.pdf", "escrituraUrl": "ESCRITURA N°1067.pdf", "otros": "CAICEDONIA.pdf"},
+
+ {"municipio": "Caicedonia", "nombre": "Miralindo", "escritura": "1067", "matricula": "382-18808", "ficha": "00-00-004-0216-000", "certificado": "382-18808.pdf", "escrituraUrl": "ESCRITURA N°1067.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "Caicedonia", "nombre": "La Morelia", "escritura": "1074", "matricula": "382-3024", "ficha": "761220004000000060019000000000", "certificado": "382-3024.pdf", "escrituraUrl": "ESCRITURA N°1074.pdf", "otros": "CAICEDONIA.pdf"}, 
+
+{"municipio": "El Cairo", "nombre": "LAS VEGAS", "escritura": "435", "matricula": "375-12176", "ficha": "762460001000000010378000000000", "certificado": "375-12176.pdf", "escrituraUrl": "ESCRITURA N°435.pdf", "otros": "LAS VEGAS.pdf"},
+
+{"municipio": "El Cairo", "nombre": "EL CLAVELITO- VEREDA LA CARBONERA", "escritura": "593", "matricula": "375-700", "ficha": "762460001000000010396000000000", "certificado": "375-700.pdf", "escrituraUrl": "ESCRITURA N°593 CLA.pdf", "otros": "EL CLAVELITO.pdf"},
+
+ {"municipio": "El Cairo", "nombre": "LA CEIBA", "escritura": "44", "matricula": "375-78093", "ficha": "762460002000000030047000000000", "certificado": "375-78093.pdf", "escrituraUrl": "ESCRITURA N°44.pdf", "otros": "LA CEIBA.pdf"}, 
+
+{"municipio": "El Cairo", "nombre": "LA SELVA", "escritura": "44", "matricula": "375-106383", "ficha": "762460001000000010368000000000", "certificado": "375-106383.pdf", "escrituraUrl": "ESCRITURA N°44.pdf", "otros": "LA SELVA.pdf"},
+
+ {"municipio": "El Cairo", "nombre": "LOTE AREA QUE SE RESERVA - LA CEIBA", "escritura": "44", "matricula": "375-108079", "ficha": "762460001000000010399000000000", "certificado": "375-108079.pdf", "escrituraUrl": "ESCRITURA N°44.pdf", "otros": "LA CEIBA 2.pdf"}, 
+
+{"municipio": "El Cairo", "nombre": "LOTE LA RIVERA # PARAJE ALEJANDRIA", "escritura": "476", "matricula": "375-67344", "ficha": "762460002000000030169000000000", "certificado": "375-67344.pdf", "escrituraUrl": "ESCRITURA N° 476.pdf", "otros": "LA RIVERA.pdf"}, 
+
+{"municipio": "El Cairo", "nombre": "LAS DELICIAS - LA CECILIA", "escritura": "729", "matricula": "375-18665", "ficha": "762460002000000030043000000000", "certificado": "375-18665.pdf", "escrituraUrl": "ESCRITURA N° 729.pdf", "otros": "LAS DELICIAS.pdf"},
+
+ {"municipio": "El Cairo", "nombre": "EL AMPARO - SANTA APOLONIA", "escritura": "729", "matricula": "375-25506", "ficha": "762460002000000030139000000000", "certificado": "375-25506.pdf", "escrituraUrl": "ESCRITURA N° 729.pdf", "otros": "SANTA APOLONIA.pdf"},
+
+ {"municipio": "Argelia", "nombre": "LA GLORIA - LA MARINAL", "escritura": "433", "matricula": "375-85675", "ficha": "760540001000000010164000000000", "certificado": "375-85675.pdf", "escrituraUrl": "ESCRITURA N°433.pdf", "otros": "LA GLORIA.pdf"},
+
+ {"municipio": "Argelia", "nombre": "LA BALLENITA", "escritura": "593", "matricula": "375-66267", "ficha": "760540001000000010178000000000", "certificado": "375-66267.pdf", "escrituraUrl": "ESCRITURA N°593.pdf", "otros": "LA BALLENITA.pdf"},
+
+ {"municipio": "Bolívar", "nombre": "LOTE - GLOBO DENOMINADO EL ORIENTE", "escritura": "207", "matricula": "384-90839", "ficha": "7610000020000001000010000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+ {"municipio": "Bolívar", "nombre": "LA SELVITA - VEREDA SAN ISIDRO", "escritura": "208", "matricula": "384-8752", "ficha": "7610000020000000900240000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+ {"municipio": "Bolívar", "nombre": "CAMPO HERMOSO - VEREDA ALTO PAEZ", "escritura": "209", "matricula": "384-34645", "ficha": "000200090024000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LA ITALIA", "escritura": "113", "matricula": "384-67312", "ficha": "7610000020000000900840000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "HATO LA MERCED (VALLADOLID)", "escritura": "113", "matricula": "380-19369", "ficha": "761000002000000090060000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LAS COLINAS", "escritura": "1001", "matricula": "380-3198", "ficha": "761000002000000100056000000000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+{"municipio": "Bolívar", "nombre": "LA OLGA HOY LA PECOSITA", "escritura": "1001", "matricula": "380-19090", "ficha": "761000002000000100046000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "HOY - SANTA LUCIA", "escritura": "1001", "matricula": "380-31362", "ficha": "761000002000000100047000000000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+ {"municipio": "Bolívar", "nombre": "LA SELVA", "escritura": "1104", "matricula": "380-2091", "ficha": "761000002000000070396000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LOTE DE TERRENO RURAL DENOMINADO - LA SELVA", "escritura": "1103", "matricula": "380-2091", "ficha": "7610000002000000070396000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "ROCZANA", "escritura": "719", "matricula": "380-36809", "ficha": "761000002000000090050000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LOTE", "escritura": "482", "matricula": "380-51632", "ficha": "761000002000000090101000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LOTE #2 HOY", "escritura": "481", "matricula": "380-51633", "ficha": "761000002000000090100000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Bolívar", "nombre": "LOTE 3 O LA ALEMANIA", "escritura": "480", "matricula": "380-51634", "ficha": "761000002000000090040000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL REFLEJO", "escritura": "269", "matricula": "380-4784", "ficha": "761000002000000090041000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL REFLEJO", "escritura": "268", "matricula": "380-4784", "ficha": "761000002000000090041000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL RECUERDO", "escritura": "245", "matricula": "380-52421", "ficha": "761000002000000090107000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL REFLEJO", "escritura": "220", "matricula": "380-4784", "ficha": "761000002000000090041000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LA MESETA", "escritura": "174", "matricula": "380-2052", "ficha": "761000002000000100002000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL RECUERDO", "escritura": "166", "matricula": "380-44781", "ficha": "761000002000000090099000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #3 SAN ISIDRO CGTO. ALTO DE PAEZ BOLIVAR", "escritura": "139", "matricula": "380-50814", "ficha": "761000002000000090093000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #2 EL CIPRES", "escritura": "165", "matricula": "380-44782", "ficha": "7610000020000000900390000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #1 SAN ISIDRO CGTO. ALTO DE PAEZ (LA PASTORA LOTE 1)", "escritura": "138", "matricula": "380-50812", "ficha": "761000002000000090001000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #2 SAN ISIDRO CGTO.", "escritura": "138", "matricula": "380-50813", "ficha": "761000002000000090092000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #5 SAN ISIDRO CGTO. ALTO DE PAEZ BOLIVAR", "escritura": "138", "matricula": "380-50816", "ficha": "761000002000000090095000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #6 SAN ISIDRO CGTO. ALTO DE PAEZ BOLIVAR", "escritura": "138", "matricula": "380-50817", "ficha": "761000002000000090096000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #7 SAN ISIDRO CGTO. ALTO DE PAEZ", "escritura": "138", "matricula": "380-50818", "ficha": "761000002000000090097000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LOTE #8 SAN ISIDRO CGTO. ALTO DE PAEZ BOLIVAR", "escritura": "138", "matricula": "380-50819", "ficha": "761000002000000090098000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "EL DIAMANTE", "escritura": "228", "matricula": "380-47182", "ficha": "761000002000000100030000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, {"municipio": "Bolívar", "nombre": "LA SOLEDAD (LA IBERIA)", "escritura": "357", "matricula": "380-31338", "ficha": "761000002000000070583000000000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+ {"municipio": "Bolívar", "nombre": "LOTE RURAL SAN ISIDRO", "escritura": "506", "matricula": "380-68160", "ficha": "761000002000000090038000000000", "certificado": "", "escrituraUrl": "", "otros": ""},
+
+ {"municipio": "Bolívar", "nombre": "LA MORAVIA O LOS ALPES", "escritura": "624", "matricula": "384-32570", "ficha": "761000002000000090027000000000", "certificado": "", "escrituraUrl": "", "otros": ""}, 
+
+{"municipio": "Trujillo", "nombre": "EL EDEN ALTO CUANCUA", "escritura": "254", "matricula": "384-5009", "ficha": "768280000000000040001000000000", "certificado": "384-5009.pdf", "escrituraUrl": "ESCRITURA N° 254.pdf", "otros": "EL EDEN.pdf"},
+
+ {"municipio": "Trujillo", "nombre": "VILLA EUGENIA VEREDA ALTO PAEZ", "escritura": "537", "matricula": "384-7433", "ficha": "768280000000000030008000000000", "certificado": "384-7433.pdf", "escrituraUrl": "ESCRITURA N°537.pdf", "otros": "VILLA.pdf"}, 
+
+{"municipio": "Roldanillo", "nombre": "LAS CRUCES VEREDA CRUCES", "escritura": "704", "matricula": "380-5438", "ficha": "766220002000000030030000000000", "certificado": "380-5438.pdf", "escrituraUrl": "ESCRITURA N°704.pdf", "otros": "LAS CRUCES.pdf"}, 
+
+{"municipio": "Roldanillo", "nombre": "EL BOSQUE VEREDA CRUCES", "escritura": "705", "matricula": "380-49901", "ficha": "766220002000000030026000000000", "certificado": "380-49901.pdf", "escrituraUrl": "ESCRITURA N°705.pdf", "otros": "EL BOSQUE.pdf"},
+
+ {"municipio": "Roldanillo", "nombre": "BOSQUE 1\" VEREDA LAS CRUCES IN LAURENTINA EL RHIN", "escritura": "908", "matricula": "380-28172", "ficha": "766220002000000030036000000000", "certificado": "380-28172.pdf", "escrituraUrl": "ESCRITURA N°908.pdf", "otros": "EL RHIN.pdf"}, 
+
+{"municipio": "Roldanillo", "nombre": "LOTE - PARAJE EL RETIRO", "escritura": "910", "matricula": "380-44844", "ficha": "766220002000000030211000000000", "certificado": "380-44844.pdf", "escrituraUrl": "ESCRITURA N°910.pdf", "otros": "EL RETIRO.pdf"}];
+
+const SHAREPOINT = "https://olmecaguatemala-my.sharepoint.com/:f:/r/personal/aehernandezg_grupohame_com/Documents/Archivo%20de%20Angie%20Emilse%20Hernandez%20Gil%20-%20PROVEEDORES/COMPRA%20DE%20INMUEBLES?d=w23c1241c84ce43d2a96a1f8e0ba6953e&csf=1&web=1&e=Iacjfr";
+const $ = id => document.getElementById(id);
+const norm = value => String(value ?? "")
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "")
+  .replace(/[-.\s]/g, "")
+  .toLowerCase()
+  .trim();
+
+
+function init(){
+  const municipios = [...new Set(PREDIOS.map(p=>p.municipio))].sort((a,b)=>a.localeCompare(b,"es"));
+  $("totalPredios").textContent=PREDIOS.length;
+  $("totalMunicipios").textContent=municipios.length;
+  municipios.forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;$("municipio").appendChild(o)});
+  render();
+}
+function render(){
+  const q=norm($("search").value), m=$("municipio").value;
+if (!q && !m) {
+    $("totalResultados").textContent = 0;
+    $("resultText").textContent = "Utilice el buscador o seleccione un municipio";
+
+    const cards = $("cards");
+    cards.replaceChildren();
+
+    const empty = document.createElement("div");
+    empty.className = "empty";
+  empty.innerHTML = `
+    <img src="aguacates.jpeg"
+     alt="Cultivo de aguacate Hass"
+     style="width:100%;max-height:320px;object-fit:cover;border-radius:16px;margin-bottom:20px;">
+`;
+
+cards.appendChild(empty);
+return;empty.innerHTML = `
+    
+`;
+
+cards.appendChild(empty);
+return;
+}
+
+const filtered = PREDIOS.filter(p =>
+    (!m || p.municipio === m) &&
+    norm([p.nombre, p.municipio, p.escritura, p.matricula, p.ficha].join(" "))
+    .includes(q)
+);
+  $("totalResultados").textContent=filtered.length;
+  $("resultText").textContent=`${filtered.length} de ${PREDIOS.length} registros`;
+  const cards=$("cards");cards.replaceChildren();
+  if(!filtered.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="No encontramos predios con esos criterios. Prueba otra búsqueda.";cards.appendChild(empty);return}
+  filtered.forEach(p=>{
+    const card=document.createElement("article");card.className="property";
+    const top=document.createElement("div");top.className="property-top";
+    const loc=document.createElement("div");loc.className="municipality";loc.textContent=p.municipio;
+    const pill=document.createElement("span");pill.className="pill";pill.textContent="Predio";
+    top.append(loc,pill);
+    const title=document.createElement("h3");title.textContent=p.nombre;
+    const meta=document.createElement("div");meta.className="meta";
+    [["Matrícula inmobiliaria",p.matricula],["Escritura pública",p.escritura]].forEach(([label,value])=>{const d=document.createElement("div"),l=document.createElement("label"),b=document.createElement("b");l.textContent=label;b.textContent=value||"No registrada";d.append(l,b);meta.appendChild(d)});
+    const actions=document.createElement("div");actions.className="card-actions";
+    const detail=document.createElement("button");detail.className="btn small";detail.textContent="Ver ficha";detail.addEventListener("click",()=>openDetail(p));
+    actions.append(detail);
+    card.append(top,title,meta,actions);cards.appendChild(card);
+  });
+}
+function openDetail(p){
+  $("modalMunicipio").textContent=p.municipio;
+  $("modalTitle").textContent=p.nombre;
+  $("details").replaceChildren();
+  [["Número de escritura",p.escritura],["Matrícula inmobiliaria",p.matricula],["Ficha catastral",p.ficha],["Municipio",p.municipio]].forEach(([label,value])=>{
+    const d=document.createElement("div"),s=document.createElement("small"),b=document.createElement("b");d.className="detail";s.textContent=label;b.textContent=value||"No registrada";d.append(s,b);$("details").appendChild(d);
+  });
+  setDoc("certificado","certLink","certStatus",p.certificado);
+  setDoc("escrituraUrl","escrituraLink","escrituraStatus",p.escrituraUrl);
+  setDoc("otros","otrosLink","otrosStatus",p.otros);
+  $("modal").classList.add("show");
+}
+function setDoc(key,linkId,statusId,url){
+  const link=$(linkId),status=$(statusId);
+  if(url){link.href=url;link.hidden=false;status.textContent="Documento enlazado";}else{link.removeAttribute("href");link.hidden=true;status.textContent="Enlace individual pendiente de configurar";}
+}
+function closeModal(){$("modal").classList.remove("show")}
+$("search").addEventListener("input",render);
+$("municipio").addEventListener("change",render);
+$("closeModal").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+init();
+</script>
+</body>
+</html>
